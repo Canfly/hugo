@@ -1,52 +1,54 @@
-# Hugo Northendlab Forestry starter
+# Canfly Amalgam
 
-[Northendlab theme](https://github.com/themefisher/northendlab-hugo) is developed by Themefisher.
+Hugo starter site based on the [Northendlab theme](https://github.com/themefisher/northendlab-hugo) by [Themefisher](https://themefisher.com/). The site is configured for Forestry content editing and Netlify builds.
+
+[![Hugo](https://img.shields.io/badge/Hugo-0.74.3%20(Netlify)-blue)](netlify.toml)
+[![Theme: Northendlab](https://img.shields.io/badge/theme-Northendlab-informational)](https://github.com/themefisher/northendlab-hugo)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ![Homepage preview](./images/preview.png)
 
-[Live Preview](http://demo.themefisher.com/northendlab-hugo/)
-
 ## Requirements
 
-- GitHub, GitLab or BitBucket account
-- Hugo > 0.58.2 (tested with 0.75.1)
-
-## Content Management
-
-[![import to Forestry](https://assets.forestry.io/import-to-forestryK.svg)](https://app.forestry.io/quick-start?repo=forestryio/hugo-northendlab-forestry&engine=hugo&version=0.75.1)
-
-![Forestry admin interface](./images/forestry-cms.jpg)
-
-This project is pre-configured for [Forestry](https://forestry.io) a Git-based CMS, [import it](https://app.forestry.io/quick-start?repo=forestryio/hugo-northendlab-forestry&engine=hugo&version=0.75.1) to edit and preview your site ✨.
-
-Any changes you make in Forestry is commited back to the repository and automatically deployed, when your Git repository is connected to [Netlify](#netlify).
+- Git and a GitHub, GitLab, or Bitbucket account
+- Hugo (Netlify pins `0.74.3` in `netlify.toml`; Forestry settings use `0.79.0` with a `0.75.1` preview build)
 
 ## Local development
 
 ```bash
-# clone your imported repository
-# cd in the project directory
-# Start local dev server
 hugo server
 ```
 
-## Deployment and hosting
+The production build command configured for Netlify is:
 
-### Netlify
+```bash
+hugo --gc
+```
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/forestryio/hugo-northendlab-forestry)
+Publish directory: `public`.
 
-1. Set the build command to: `hugo --gc --minify`
-2. Set the publish directory to: `public`
-3. Make sure to set `HUGO_VERSION` to 0.58.2 or above (tested with 0.75.1)
-3. Set the publish directory to: `public`
+## Content and structure
 
-That's it, now your site gets deployed automatically on `git push` or when saving documents from Forestry.
+- `config.toml` — site title, menus, parameters, and theme settings
+- `content/` — posts, contact page, search page, tools page, and author entries
+- `data/tools.yml` — tools directory data with image paths under `static/images/`
+- `.forestry/` — Forestry CMS sections and front matter templates
+- `go.mod` / `go.sum` — remote theme dependency (`northendlab-hugo`)
 
-## Feedback
+## Content management
 
-[Open an issue](https://github.com/themefisher/northendlab-hugo/issues) in the theme's repository.
+This project is preconfigured for [Forestry](https://forestry.io), a Git-based CMS. Its settings are in `.forestry/settings.yml`; changes saved through Forestry are committed to Git and can trigger a Netlify deployment when the repository is connected.
 
-## LICENSE
+## Deployment
 
-[MIT](LICENSE)
+Netlify build settings are defined in `netlify.toml`:
+
+1. Build command: `hugo --gc`
+2. Publish directory: `public`
+3. Hugo version: `0.74.3`
+
+Connect the repository to Netlify to deploy on pushes or CMS saves.
+
+## Credits and license
+
+Northendlab is developed by Themefisher. This project is licensed under the [MIT License](LICENSE), copyright © 2020 forestry.io.
